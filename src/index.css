@@ -1,0 +1,1252 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Surfaces */
+  --color-surface: #0b1020;
+  --color-on-surface: #f4f1ea;
+  --color-surface-container-low: #101827;
+  --color-surface-container: #151e32;
+  --color-surface-container-high: #1d2940;
+  --color-on-surface-variant: #c4cedd;
+  --color-primary: #4d8dff;
+  --color-on-primary: #0b1020;
+  --color-secondary: #d6b776;
+  --color-on-secondary: #0b1020;
+  --color-outline: #2c3b59;
+  --color-outline-variant: #1e293b;
+
+  /* Named Environments & Palette */
+  --color-midnight-navy: #0b1020;
+  --color-deep-charcoal: #101827;
+  --color-charcoal-blue: #151e32;
+  --color-raised-navy: #1d2940;
+  --color-projects-bg: #1a202d;
+  --color-projects-card: #262f40;
+  --color-skills-bg: #0b1020;
+  --color-skills-card: #223249;
+  --color-skills-card-hover: #2b4058;
+  --color-skills-tag: #31435a;
+
+  /* Text Hierarchy */
+  --color-warm-ivory: #f4f1ea;
+  --color-soft-white: #f8fafc;
+  --color-cool-light-grey: #c4cedd;
+  --color-muted-blue-grey: #96a5ba;
+
+  /* Accents */
+  --color-electric-blue: #4d8dff;
+  --color-royal-violet: #865ce8;
+  --color-soft-violet: #9565ed;
+  --color-soft-purple: #a78bfa;
+  --color-rose-pink: #d46bb7;
+  --color-cyan-accent: #39c6d4;
+  --color-atmo-blue-deep: #244466;
+  --color-atmo-blue-mid: #31547a;
+  --color-champagne-gold: #d6b776;
+  --color-pale-gold: #f0dca8;
+  --color-warm-sand: #cfb995;
+  --color-antique-gold: #b99355;
+  --color-warm-highlight: #fff4d6;
+  --color-emerald-status: #36c994;
+  --color-soft-red: #e87983;
+
+  /* Typography */
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-headline: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-title: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-label: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-section: 96px;
+  --spacing-section-mobile: 60px;
+  --spacing-card-pad: 28px;
+  --spacing-card-pad-mobile: 24px;
+  --spacing-page-margin: 24px;
+
+  /* 60/30/10 Visual Finish System — Matte / Translucent Glass / Metallic Accents */
+  --surface-matte-recessed: #11192b;
+  --surface-matte-card: #151f34;
+  --surface-matte-chip: #1a2438;
+  --surface-matte-elevated: #233048;
+  --metallic-gold-edge: rgba(214, 183, 118, 0.34);
+  --metallic-gold-bright: rgba(240, 220, 168, 0.72);
+  --metallic-bronze-edge: rgba(185, 147, 85, 0.28);
+  --glass-rim-highlight: inset 0 1px 0 rgba(244, 241, 234, 0.065);
+  --matte-rim-highlight: inset 0 1px 0 rgba(244, 241, 234, 0.045);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 92px;
+    background-color: #0b1020;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0b1020;
+    color: #f4f1ea;
+    overflow-x: clip;
+  }
+}
+
+/* Type Scale Utilities matching Stitch tokens */
+.text-display-lg {
+  font-size: 64px;
+  line-height: 70px;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+.text-display-lg-mobile {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -0.8px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 38px;
+  line-height: 46px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+}
+.text-headline-sm {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: -0.15px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+.text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.15px;
+  font-weight: 500;
+}
+.text-label-sm {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  font-weight: 500;
+}
+
+/* Subtle Observatory Grid */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(rgba(150, 165, 186, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 165, 186, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+}
+
+/* Slow Pale-Blue Atmospheric Clouds (edges only; center stays clean & dark) */
+@keyframes cloudDriftLeft {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -16px, 0) scale(1.04);
+  }
+}
+@keyframes cloudDriftRight {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 18px, 0) scale(1.05);
+  }
+}
+.atmo-cloud-left {
+  background: radial-gradient(
+    ellipse at 14% 38%,
+    rgba(49, 84, 122, 0.22) 0%,
+    rgba(36, 68, 102, 0.14) 44%,
+    rgba(11, 16, 32, 0) 74%
+  );
+  animation: cloudDriftLeft 32s ease-in-out infinite;
+}
+.atmo-cloud-right {
+  background: radial-gradient(
+    ellipse at 86% 36%,
+    rgba(77, 141, 255, 0.12) 0%,
+    rgba(49, 84, 122, 0.16) 40%,
+    rgba(36, 68, 102, 0.08) 62%,
+    rgba(11, 16, 32, 0) 76%
+  );
+  animation: cloudDriftRight 38s ease-in-out infinite;
+}
+
+/* Subtle Moonlight Wash gently spread around the far top edges (center stays dark & clean) */
+@keyframes moonlightPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(0, -6px, 0) scale(1.02);
+  }
+}
+.moonlight-top-wash {
+  background:
+    radial-gradient(
+      ellipse 38% 40% at 8% 8%,
+      rgba(49, 84, 122, 0.16) 0%,
+      rgba(36, 68, 102, 0.08) 46%,
+      rgba(11, 16, 32, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 38% 40% at 92% 10%,
+      rgba(49, 84, 122, 0.16) 0%,
+      rgba(36, 68, 102, 0.08) 46%,
+      rgba(11, 16, 32, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 56% 42% at 50% -18%,
+      rgba(77, 141, 255, 0.06) 0%,
+      rgba(36, 68, 102, 0.04) 44%,
+      rgba(11, 16, 32, 0) 74%
+    );
+  animation: moonlightPulse 26s ease-in-out infinite;
+}
+.moonlight-hero-canopy {
+  background:
+    radial-gradient(
+      ellipse 36% 54% at 4% 26%,
+      rgba(49, 84, 122, 0.15) 0%,
+      rgba(36, 68, 102, 0.07) 48%,
+      rgba(11, 16, 32, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 36% 54% at 96% 26%,
+      rgba(77, 141, 255, 0.09) 0%,
+      rgba(49, 84, 122, 0.09) 46%,
+      rgba(11, 16, 32, 0) 74%
+    );
+  animation: moonlightPulse 30s ease-in-out infinite;
+}
+/* Isolate persistent starfield onto its own compositor layer */
+.starfield-layer {
+  contain: strict;
+  transform: translateZ(0);
+}
+/* Avoid oversized gradient layer repaints on mobile/tablet GPUs while preserving glows */
+@media (max-width: 1023px) {
+  .atmo-cloud-left,
+  .atmo-cloud-right,
+  .moonlight-top-wash,
+  .moonlight-hero-canopy {
+    animation: none;
+  }
+}
+
+/* Persistent full-page secondary stars: independent slow breathing & optional gentle drift */
+@keyframes pageStarBreathe {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.2);
+    transform: scale(0.92);
+  }
+  48% {
+    opacity: var(--star-peak, 0.62);
+    transform: scale(1.22);
+  }
+}
+@keyframes pageStarDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(7px, -6px, 0);
+  }
+  66% {
+    transform: translate3d(-5px, 6px, 0);
+  }
+}
+.page-star {
+  animation-name: pageStarBreathe;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.page-star-drift-wrap {
+  animation-name: pageStarDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Midnight Observatory 2.0 — Curved Constellation Arc (7 five-pointed stars, outer-to-center ~3.6s cycle) */
+/* Pure GPU-composited breathing animation (no per-frame drop-shadow filter repaints) */
+@keyframes obsStarCoreBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.84;
+  }
+  28% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(1);
+    opacity: 0.84;
+  }
+}
+@keyframes obsStarHaloBreathe {
+  0%,
+  100% {
+    transform: scale(0.72);
+    opacity: 0.1;
+  }
+  28% {
+    transform: scale(1.28);
+    opacity: 0.28;
+  }
+  58% {
+    transform: scale(0.72);
+    opacity: 0.1;
+  }
+}
+.obs-star-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: obsStarCoreBreathe 3.6s ease-in-out infinite;
+}
+.obs-star-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: obsStarHaloBreathe 3.6s ease-in-out infinite;
+}
+.obs-pair-1 {
+  animation-delay: 0s;
+}
+.obs-pair-2 {
+  animation-delay: 0.42s;
+}
+.obs-pair-3 {
+  animation-delay: 0.84s;
+}
+.obs-center {
+  animation-delay: 1.26s;
+}
+
+/* Secondary floating star field twinkle */
+@keyframes obsSecondaryTwinkle {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.38;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.72;
+  }
+}
+.obs-secondary-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: obsSecondaryTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Delicate independent elliptical orbital ring rotations */
+@keyframes obsOrbitSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes obsOrbitSpinCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.obs-orbit-ring-slow {
+  transform-origin: 0px 0px;
+  animation: obsOrbitSpinCW 26s linear infinite;
+}
+.obs-orbit-ring-medium {
+  transform-origin: 0px 0px;
+  animation: obsOrbitSpinCCW 22s linear infinite;
+}
+.obs-orbit-ring-large {
+  transform-origin: 0px 0px;
+  animation: obsOrbitSpinCCW 34s linear infinite;
+}
+
+/* Hero Owner Name: Uniform Warm Ivory with only a very subtle champagne-gold shadow */
+.hero-name-title {
+  position: relative;
+  display: inline-block;
+  color: #f4f1ea;
+  text-shadow:
+    0 2px 20px rgba(214, 183, 118, 0.22),
+    0 0 8px rgba(240, 220, 168, 0.1);
+}
+
+/* Tactile 3D Buttons */
+.btn-3d {
+  position: relative;
+  overflow: hidden;
+  transform: perspective(700px) translateY(0) rotateX(0deg) scale(1);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    filter 200ms ease;
+}
+.btn-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(248, 250, 252, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-3d:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+.btn-3d:hover:not(:disabled) {
+  transform: perspective(700px) translateY(-2.5px) rotateX(1deg);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px -8px rgba(214, 183, 118, 0.28);
+}
+.btn-3d:active:not(:disabled) {
+  transform: perspective(700px) translateY(0px) rotateX(0deg) scale(0.975);
+  filter: brightness(0.98);
+}
+@media (hover: none) {
+  .btn-3d:hover:not(:disabled) {
+    transform: none;
+    filter: none;
+  }
+  .btn-3d:hover:not(:disabled)::after {
+    transform: translateX(-120%);
+  }
+  .btn-3d:active:not(:disabled) {
+    transform: scale(0.97);
+    filter: brightness(0.96);
+  }
+}
+.btn-3d .btn-label {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-3d:hover:not(:disabled) .btn-label {
+  transform: translateY(-1px);
+}
+.btn-3d .btn-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-3d:hover:not(:disabled) .btn-arrow {
+  transform: translateX(3.5px);
+}
+
+/* Electric & Champagne Gold CTAs */
+.btn-electric {
+  background-image:
+    linear-gradient(rgba(11, 16, 32, 0.22), rgba(11, 16, 32, 0.22)),
+    linear-gradient(135deg, #397eff 0%, #6a5ae8 55%, #9565ed 100%);
+  box-shadow: 0 12px 28px -8px rgba(77, 141, 255, 0.45);
+}
+.btn-electric:hover {
+  box-shadow: 0 18px 34px -8px rgba(77, 141, 255, 0.58), 0 0 18px -6px rgba(214, 183, 118, 0.22);
+}
+.btn-gold {
+  background-image: linear-gradient(135deg, #b99355 0%, #d6b776 48%, #f0dca8 100%);
+  box-shadow: 0 10px 24px -6px rgba(214, 183, 118, 0.3);
+}
+.btn-gold:hover {
+  box-shadow: 0 16px 30px -6px rgba(214, 183, 118, 0.48);
+}
+
+/* Scoped Midnight Observatory CTA System (six Hero & Contact buttons only) */
+.cta-obs {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+.cta-obs > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Surfaces */
+.cta-obs--gold {
+  background-color: #d6b776;
+  background-image: linear-gradient(135deg, #cbb071 0%, #d6b776 52%, #e6cea0 100%);
+  border: 2px solid rgba(240, 220, 168, 0.55);
+  color: #182033;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.55),
+    0 10px 24px -10px rgba(214, 183, 118, 0.36);
+}
+
+.cta-obs--navy-gold {
+  background-color: #1d2940;
+  border: 2px solid rgba(214, 183, 118, 0.72);
+  color: #f4f1ea;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 241, 234, 0.06),
+    0 8px 20px -12px rgba(3, 6, 14, 0.8);
+}
+
+.cta-obs--navy-blue {
+  background-color: #1d2940;
+  border: 2px solid rgba(77, 141, 255, 0.72);
+  color: #f4f1ea;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 241, 234, 0.06),
+    0 8px 20px -12px rgba(3, 6, 14, 0.8);
+}
+
+/* Magnetic lift + spring return (Explore My Projects & Contact GitHub) */
+.cta-obs--magnetic {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+.cta-obs--magnetic[data-magnetic-active="true"] {
+  transition:
+    transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+/* Single champagne-gold light sweep (Download Resume & Email Me) */
+.cta-obs--sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 220, 168, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(-125%) skewX(-18deg);
+  opacity: 0;
+  transition: none;
+  pointer-events: none;
+}
+
+.cta-obs--gold.cta-obs--sweep::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 248, 224, 0.44) 50%,
+    transparent 100%
+  );
+}
+
+/* Icon micro-movements */
+.cta-icon-forward,
+.cta-icon-forward-diag,
+.cta-icon-download,
+.cta-icon-mail {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+}
+
+/* Desktop fine-pointer hover interactions only */
+@media (hover: hover) and (pointer: fine) {
+  .cta-obs--gold:hover:not(:disabled) {
+    border-color: rgba(240, 220, 168, 0.9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 224, 0.7),
+      0 14px 28px -10px rgba(214, 183, 118, 0.48);
+  }
+
+  .cta-obs--navy-gold:hover:not(:disabled) {
+    border-color: #f0dca8;
+    box-shadow:
+      inset 0 1px 0 rgba(240, 220, 168, 0.16),
+      0 12px 24px -10px rgba(214, 183, 118, 0.26);
+  }
+
+  .cta-obs--magnetic:hover:not(:disabled) {
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 3px), 0) scale(1.01);
+  }
+
+  .cta-obs--sweep:hover:not(:disabled) {
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .cta-obs--sweep:hover:not(:disabled)::before {
+    transform: translateX(125%) skewX(-18deg);
+    opacity: 1;
+    transition:
+      transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  /* Option A: Electric-blue border smoothly transitions to champagne gold + soft golden outer glow */
+  .cta-obs--glow:hover:not(:disabled) {
+    border-color: #d6b776;
+    transform: translate3d(0, -1.5px, 0);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 220, 168, 0.22),
+      0 0 0 1px rgba(214, 183, 118, 0.2),
+      0 0 18px -2px rgba(214, 183, 118, 0.3),
+      0 12px 24px -12px rgba(3, 6, 14, 0.8);
+  }
+
+  .cta-obs:hover:not(:disabled) .cta-icon-forward {
+    transform: translateX(3.5px);
+  }
+
+  .cta-obs:hover:not(:disabled) .cta-icon-forward-diag {
+    transform: translate3d(3px, -2.5px, 0);
+    color: #f0dca8;
+  }
+
+  .cta-obs:hover:not(:disabled) .cta-icon-download {
+    transform: translateY(2px);
+    color: #f0dca8;
+  }
+
+  .cta-obs:hover:not(:disabled) .cta-icon-mail {
+    transform: translate3d(0, -1.5px, 0) scale(1.06);
+  }
+}
+
+/* Unified brief press feedback for all six buttons (desktop & touch) */
+.cta-obs:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.97);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-obs--magnetic:active:not(:disabled) {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.97);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: none), (pointer: coarse) {
+  .cta-obs--magnetic:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/* Crisp keyboard focus indicator (uses outline so it never collides with box-shadow glows) */
+.cta-obs:focus-visible {
+  outline: 2px solid #d6b776;
+  outline-offset: 3px;
+}
+.cta-obs--gold:focus-visible {
+  outline-color: #f0dca8;
+}
+.cta-obs--navy-gold:focus-visible {
+  outline-color: #d6b776;
+}
+.cta-obs--navy-blue:focus-visible {
+  outline-color: #4d8dff;
+}
+
+
+/* Decorative Contact Status Dot subtle breathing glow */
+@keyframes statusDotBreathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    box-shadow: 0 0 4px rgba(54, 201, 148, 0.45);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(54, 201, 148, 0.85), 0 0 16px rgba(54, 201, 148, 0.35);
+  }
+}
+.status-dot-breathe {
+  animation: statusDotBreathe 3.2s ease-in-out infinite;
+}
+
+/* Navigation underline & active indicator */
+.nav-link {
+  position: relative;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d6b776, #f0dca8);
+  box-shadow: 0 0 8px rgba(240, 220, 168, 0.42);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover {
+  color: #f0dca8;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+.nav-link.is-active {
+  color: #f4f1ea;
+  background-color: rgba(29, 41, 64, 0.65);
+}
+
+/* Distinct Section Backgrounds (let persistent starfield remain visible beneath) */
+.skills-section-surface {
+  background-color: transparent;
+}
+
+.projects-section-surface {
+  background-color: rgba(26, 32, 45, 0.88);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(214, 183, 118, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 12% 88%, rgba(77, 141, 255, 0.06), transparent 70%);
+}
+
+/* Skills card icon & tag hover behaviours (surface, border, glossy sheen & tilt reuse .project-card) */
+.project-card .skill-icon {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+.project-card:hover .skill-icon,
+.project-card.is-touched .skill-icon {
+  transform: translateY(-2px) scale(1.1) rotate(-4deg);
+  border-color: rgba(240, 220, 168, 0.72);
+  box-shadow: 0 8px 18px -6px rgba(214, 183, 118, 0.35);
+}
+.project-card .skill-tag {
+  background-color: #31435a;
+  border-width: 2px;
+  border-color: var(--metallic-bronze-edge);
+  color: #f4f1ea;
+  box-shadow: var(--matte-rim-highlight);
+  transition:
+    border-color 220ms ease,
+    color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .skill-tag,
+.project-card.is-touched .skill-tag {
+  border-color: rgba(214, 183, 118, 0.38);
+}
+.project-card .skill-tag:hover {
+  border-color: rgba(214, 183, 118, 0.85);
+  background-color: rgba(214, 183, 118, 0.16);
+  color: #fff4d6;
+  box-shadow: 0 4px 12px -4px rgba(4, 7, 16, 0.72), var(--glass-rim-highlight);
+  transform: translateY(-1.5px);
+}
+
+/* Matte capability chip inside Featured Projects cards */
+.project-chip {
+  background-color: var(--surface-matte-chip);
+  border-width: 2px;
+  border-color: var(--metallic-bronze-edge);
+  box-shadow: var(--matte-rim-highlight);
+}
+
+/* Project Cards 3D Tilt, Champagne Spotlight & Animated Border (#projects) */
+.project-card {
+  --card-border-w: 1px;
+  position: relative;
+  background-color: #262f40;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+  box-shadow:
+    0 14px 36px -14px rgba(5, 8, 18, 0.8),
+    var(--glass-rim-highlight);
+  isolation: isolate;
+}
+/* Pointer/touch-following champagne-gold radial lighting */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--px, 50%) var(--py, 50%),
+    rgba(240, 220, 168, 0.2),
+    rgba(214, 183, 118, 0.08) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Animated pointer/touch-tracking champagne-gold border highlight (unclipped on border box) */
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--card-border-w) * -1);
+  border-radius: inherit;
+  padding: 2px;
+  background: radial-gradient(
+    260px circle at var(--px, 50%) var(--py, 50%),
+    rgba(240, 220, 168, 0.98),
+    rgba(214, 183, 118, 0.72) 40%,
+    rgba(185, 147, 85, 0.24) 76%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.project-card.gold-border-card {
+  --card-border-w: 2px;
+  border-width: 2px;
+}
+.project-card:hover,
+.project-card.is-touched,
+.project-card:focus-visible {
+  background-color: #313c52;
+  border-color: transparent;
+  box-shadow:
+    0 34px 66px -14px rgba(2, 5, 12, 0.96),
+    0 0 36px -8px rgba(214, 183, 118, 0.3);
+}
+.project-card:hover::before,
+.project-card.is-touched::before,
+.project-card:focus-visible::before,
+.project-card:hover::after,
+.project-card.is-touched::after,
+.project-card:focus-visible::after {
+  opacity: 1;
+}
+.project-card.is-touched {
+  transform: translateY(-4px) scale(1.008);
+}
+.project-card .project-wash {
+  opacity: 0.36;
+  transition: opacity 300ms ease;
+}
+.project-card:hover .project-wash,
+.project-card.is-touched .project-wash {
+  opacity: 0.85;
+}
+.project-card .project-icon {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.project-card:hover .project-icon,
+.project-card.is-touched .project-icon {
+  transform: translateY(-2px) scale(1.1) rotate(-4deg);
+  border-color: rgba(240, 220, 168, 0.72);
+  box-shadow: 0 10px 22px -6px rgba(214, 183, 118, 0.32);
+}
+.project-card .project-title {
+  transition: color 220ms ease;
+}
+.project-card:hover .project-title,
+.project-card.is-touched .project-title {
+  color: #f0dca8;
+}
+.project-card .gh-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .gh-arrow,
+.project-card.is-touched .gh-arrow {
+  transform: translateX(4px);
+}
+
+/* Rounded Champagne-Gold View Details Button */
+.btn-details {
+  background-color: #d6b776;
+  color: #0b1020;
+  box-shadow: 0 8px 20px -6px rgba(214, 183, 118, 0.36);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 220ms ease;
+}
+.btn-details:hover {
+  background-color: #f0dca8;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -6px rgba(240, 220, 168, 0.5);
+}
+.btn-details:active {
+  transform: translateY(0px) scale(0.97);
+}
+.btn-details .details-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-details:hover .details-arrow {
+  transform: translateX(3px);
+}
+
+/* Interactive Experience & Internship Cards (#experience) */
+.experience-section-header .exp-heading-icon {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.experience-section-header:hover .exp-heading-icon {
+  transform: translateY(-2px) scale(1.1) rotate(-4deg);
+}
+.experience-card {
+  position: relative;
+  background-color: #182236;
+  box-shadow:
+    0 12px 28px -14px rgba(3, 6, 14, 0.82),
+    var(--matte-rim-highlight);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
+}
+.experience-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--ex, 50%) var(--ey, 50%),
+    rgba(240, 220, 168, 0.12),
+    rgba(214, 183, 118, 0.05) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.experience-card:hover,
+.experience-card.is-touched {
+  background-color: #1f2b44;
+  border-color: rgba(214, 183, 118, 0.68);
+  box-shadow:
+    0 22px 44px -12px rgba(2, 5, 12, 0.9),
+    0 0 20px -8px rgba(214, 183, 118, 0.18),
+    var(--glass-rim-highlight);
+}
+.experience-card:hover::before,
+.experience-card.is-touched::before {
+  opacity: 1;
+}
+.experience-card.is-touched {
+  transform: translateY(-4px);
+}
+.experience-card .exp-card-icon {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+.experience-card:hover .exp-card-icon,
+.experience-card.is-touched .exp-card-icon {
+  transform: translateY(-1px) scale(1.1) rotate(-4deg);
+  border-color: rgba(240, 220, 168, 0.7);
+}
+
+/* Certifications & Practical Learning Cards (#certifications — matte finish, always visible) */
+.cert-card {
+  position: relative;
+  background-color: var(--surface-matte-card);
+  box-shadow:
+    0 12px 26px -14px rgba(3, 6, 14, 0.78),
+    var(--matte-rim-highlight);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cert-card:hover {
+  transform: translateY(-4px);
+  background-color: #1c2840;
+  border-color: rgba(214, 183, 118, 0.64);
+  box-shadow:
+    0 22px 42px -12px rgba(2, 5, 12, 0.88),
+    0 0 18px -8px rgba(214, 183, 118, 0.18),
+    var(--glass-rim-highlight);
+}
+.cert-card .cert-icon {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+/* Hybrid 60/30/10 Project Detail Modal Surface & Core Capabilities Blocks */
+.modal-surface-panel {
+  background-color: #141d30;
+  background-image: linear-gradient(
+    180deg,
+    rgba(29, 41, 64, 0.42) 0%,
+    rgba(20, 29, 48, 0.96) 28%,
+    rgba(17, 25, 43, 0.98) 100%
+  );
+  border-width: 2px;
+  border-color: var(--metallic-gold-edge);
+  box-shadow:
+    0 28px 64px -16px rgba(2, 5, 14, 0.94),
+    0 0 0 1px rgba(185, 147, 85, 0.1),
+    var(--glass-rim-highlight);
+}
+.capability-block {
+  position: relative;
+  background-color: #202d44;
+  background-image: linear-gradient(
+    180deg,
+    rgba(49, 67, 90, 0.42) 0%,
+    rgba(27, 39, 60, 0.92) 100%
+  );
+  border: 2px solid rgba(214, 183, 118, 0.34);
+  border-left: 3.5px solid rgba(214, 183, 118, 0.68);
+  color: #f4f1ea;
+  box-shadow:
+    0 6px 16px -8px rgba(2, 5, 14, 0.8),
+    var(--glass-rim-highlight);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+.capability-block:hover {
+  transform: translateY(-2px);
+  background-color: #283853;
+  border-color: rgba(240, 220, 168, 0.68);
+  border-left-color: #f0dca8;
+  box-shadow:
+    0 10px 22px -8px rgba(2, 5, 14, 0.86),
+    0 0 14px -6px rgba(214, 183, 118, 0.28),
+    var(--glass-rim-highlight);
+}
+
+/* Subtle Metallic Hairline Separator */
+.metallic-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(185, 147, 85, 0.08) 0%,
+    rgba(214, 183, 118, 0.28) 50%,
+    rgba(185, 147, 85, 0.08) 100%
+  );
+}
+.cert-card:hover .cert-icon {
+  transform: translateY(-2px) scale(1.1) rotate(-4deg);
+  border-color: rgba(240, 220, 168, 0.72);
+  box-shadow: 0 8px 18px -6px rgba(214, 183, 118, 0.32);
+}
+
+/* Hero Ambient Float */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.hero-float {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+.hero-float-delayed {
+  animation: floatSlow 8.5s ease-in-out 1.5s infinite;
+}
+
+/* Modal Fade & Scale */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-backdrop {
+  animation: modalFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-panel {
+  animation: modalPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Print Styles for Resume PDF printing */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0b1020 !important;
+  }
+  body > *:not(#print-resume-root),
+  .no-print {
+    display: none !important;
+  }
+  #print-resume-root,
+  #print-resume-root > div,
+  #print-resume-root > div > div {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .print-resume-sheet {
+    position: static !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .atmo-cloud-left,
+  .atmo-cloud-right,
+  .moonlight-top-wash,
+  .moonlight-hero-canopy,
+  .page-star,
+  .page-star-drift-wrap,
+  .obs-star-core,
+  .obs-star-halo,
+  .obs-secondary-star,
+  .obs-orbit-ring-slow,
+  .obs-orbit-ring-medium,
+  .obs-orbit-ring-large,
+  .hero-float,
+  .hero-float-delayed,
+  .status-dot-breathe,
+  .modal-backdrop,
+  .modal-panel {
+    animation: none !important;
+  }
+  .page-star {
+    opacity: var(--star-min, 0.28) !important;
+    transform: none !important;
+  }
+  .obs-star-halo {
+    opacity: 0.16 !important;
+  }
+  .btn-3d::after,
+  .cta-obs--sweep::before {
+    display: none !important;
+  }
+  .btn-3d,
+  .btn-3d:hover:not(:disabled),
+  .btn-3d:active:not(:disabled),
+  .btn-3d .btn-label,
+  .btn-3d:hover:not(:disabled) .btn-label,
+  .btn-3d .btn-arrow,
+  .btn-3d:hover:not(:disabled) .btn-arrow,
+  .cta-obs,
+  .cta-obs:hover:not(:disabled),
+  .cta-obs:active:not(:disabled),
+  .cta-obs .cta-icon-forward,
+  .cta-obs:hover:not(:disabled) .cta-icon-forward,
+  .cta-obs .cta-icon-forward-diag,
+  .cta-obs:hover:not(:disabled) .cta-icon-forward-diag,
+  .cta-obs .cta-icon-download,
+  .cta-obs:hover:not(:disabled) .cta-icon-download,
+  .cta-obs .cta-icon-mail,
+  .cta-obs:hover:not(:disabled) .cta-icon-mail,
+  .btn-details,
+  .btn-details:hover,
+  .btn-details .details-arrow,
+  .project-card,
+  .project-card:hover,
+  .project-card.is-touched,
+  .project-card .project-icon,
+  .project-card .skill-icon,
+  .project-card .skill-tag,
+  .experience-card,
+  .experience-card:hover,
+  .experience-card.is-touched,
+  .experience-card .exp-card-icon,
+  .cert-card,
+  .cert-card:hover,
+  .cert-card .cert-icon,
+  .capability-block,
+  .capability-block:hover {
+    transform: none !important;
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
+  }
+}
