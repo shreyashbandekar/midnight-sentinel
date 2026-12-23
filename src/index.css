@@ -502,18 +502,38 @@
   box-shadow: 0 16px 30px -6px rgba(214, 183, 118, 0.48);
 }
 
-/* Scoped Midnight Observatory CTA System (six Hero & Contact buttons only) */
+
+/* Scoped Midnight Observatory CTA system */
 .cta-obs {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  --mag-rotate-x: 0deg;
+  --mag-rotate-y: 0deg;
+  --lift: 0px;
+  --press: 0px;
+  --cta-scale: 1;
+
   position: relative;
-  overflow: hidden;
   isolation: isolate;
-  transform: translate3d(0, 0, 0) scale(1);
+  overflow: hidden;
+  transform:
+    perspective(760px)
+    translate3d(
+      var(--mag-x),
+      calc(var(--mag-y) + var(--lift) + var(--press)),
+      0
+    )
+    rotateX(var(--mag-rotate-x))
+    rotateY(var(--mag-rotate-y))
+    scale(var(--cta-scale));
+  transform-style: preserve-3d;
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease,
-    color 240ms ease;
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    background-color 250ms ease,
+    background-image 250ms ease,
+    color 250ms ease;
 }
 
 .cta-obs > * {
@@ -521,180 +541,423 @@
   z-index: 1;
 }
 
-/* Surfaces */
 .cta-obs--gold {
   background-color: #d6b776;
   background-image: linear-gradient(135deg, #cbb071 0%, #d6b776 52%, #e6cea0 100%);
-  border: 2px solid rgba(240, 220, 168, 0.55);
+  border: 2px solid rgba(240, 220, 168, 0.7);
+  border-bottom: 4px solid #987941;
   color: #182033;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 224, 0.55),
-    0 10px 24px -10px rgba(214, 183, 118, 0.36);
+    inset 0 1px 0 rgba(255, 248, 224, 0.7),
+    inset 0 -2px 0 rgba(185, 147, 85, 0.4),
+    0 4px 0 #987941,
+    0 9px 16px -7px rgba(214, 183, 118, 0.35);
 }
 
 .cta-obs--navy-gold {
   background-color: #1d2940;
-  border: 2px solid rgba(214, 183, 118, 0.72);
+  border: 2px solid #d6b776;
+  border-bottom: 4px solid #9d7d43;
   color: #f4f1ea;
   box-shadow:
-    inset 0 1px 0 rgba(244, 241, 234, 0.06),
-    0 8px 20px -12px rgba(3, 6, 14, 0.8);
+    inset 0 1px 0 rgba(244, 241, 234, 0.1),
+    inset 0 -2px 0 rgba(3, 6, 14, 0.35),
+    0 4px 0 #0d1425,
+    0 9px 17px -7px rgba(3, 6, 14, 0.8);
 }
 
 .cta-obs--navy-blue {
   background-color: #1d2940;
-  border: 2px solid rgba(77, 141, 255, 0.72);
+  border: 2px solid #4d8dff;
+  border-bottom: 4px solid #315fa8;
   color: #f4f1ea;
   box-shadow:
-    inset 0 1px 0 rgba(244, 241, 234, 0.06),
-    0 8px 20px -12px rgba(3, 6, 14, 0.8);
+    inset 0 1px 0 rgba(244, 241, 234, 0.1),
+    inset 0 -2px 0 rgba(3, 6, 14, 0.35),
+    0 4px 0 #10182a,
+    0 9px 17px -7px rgba(3, 6, 14, 0.8);
 }
 
-/* Magnetic lift + spring return (Explore My Projects & Contact GitHub) */
-.cta-obs--magnetic {
-  --mag-x: 0px;
-  --mag-y: 0px;
-  transition:
-    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease;
-}
-
-.cta-obs--magnetic[data-magnetic-active="true"] {
-  transition:
-    transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease;
-}
-
-/* Single champagne-gold light sweep (Download Resume & Email Me) */
 .cta-obs--sweep::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(240, 220, 168, 0.24) 50%,
-    transparent 100%
-  );
-  transform: translateX(-125%) skewX(-18deg);
-  opacity: 0;
-  transition: none;
   pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    rgba(240, 220, 168, 0.5) 50%,
+    transparent 75%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
 }
 
 .cta-obs--gold.cta-obs--sweep::before {
   background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 248, 224, 0.44) 50%,
-    transparent 100%
+    105deg,
+    transparent 25%,
+    rgba(255, 248, 224, 0.65) 50%,
+    transparent 75%
   );
 }
 
-/* Icon micro-movements */
 .cta-icon-forward,
-.cta-icon-forward-diag,
 .cta-icon-download,
+.cta-icon-github-trace,
+.cta-icon-github-contact,
+.cta-icon-linkedin,
 .cta-icon-mail {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms ease;
 }
 
-/* Desktop fine-pointer hover interactions only */
-@media (hover: hover) and (pointer: fine) {
-  .cta-obs--gold:hover:not(:disabled) {
-    border-color: rgba(240, 220, 168, 0.9);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 248, 224, 0.7),
-      0 14px 28px -10px rgba(214, 183, 118, 0.48);
+/* Four-segment perimeter tracer */
+.cta-obs--trace::before,
+.cta-obs--trace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background:
+    linear-gradient(90deg, transparent, #4d8dff, #d6b776, transparent)
+      top / 45% 4px no-repeat,
+    linear-gradient(180deg, transparent, #4d8dff, #d6b776, transparent)
+      right / 5px 45% no-repeat,
+    linear-gradient(270deg, transparent, #4d8dff, #d6b776, transparent)
+      bottom / 45% 4px no-repeat,
+    linear-gradient(0deg, transparent, #4d8dff, #d6b776, transparent)
+      left / 5px 45% no-repeat;
+
+  opacity: 0;
+}
+
+/* Focused silver-champagne travelling bloom */
+.cta-obs--trace::before {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(77, 141, 255, 0.3) 24%,
+      rgba(248, 250, 252, 1) 50%,
+      rgba(214, 183, 118, 0.9) 70%,
+      transparent 100%
+    ) top / 24% 4px no-repeat,
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(77, 141, 255, 0.3) 24%,
+      rgba(248, 250, 252, 1) 50%,
+      rgba(214, 183, 118, 0.9) 70%,
+      transparent 100%
+    ) right / 5px 24% no-repeat,
+    linear-gradient(
+      270deg,
+      transparent 0%,
+      rgba(77, 141, 255, 0.3) 24%,
+      rgba(248, 250, 252, 1) 50%,
+      rgba(214, 183, 118, 0.9) 70%,
+      transparent 100%
+    ) bottom / 24% 4px no-repeat,
+    linear-gradient(
+      0deg,
+      transparent 0%,
+      rgba(77, 141, 255, 0.3) 24%,
+      rgba(248, 250, 252, 1) 50%,
+      rgba(214, 183, 118, 0.9) 70%,
+      transparent 100%
+    ) left / 5px 24% no-repeat;
+
+  filter:
+    blur(4px)
+    drop-shadow(0 0 8px rgba(248, 250, 252, 0.85))
+    drop-shadow(0 0 12px rgba(214, 183, 118, 0.55));
+}
+
+/* Crisp tracer */
+.cta-obs--trace::after {
+  filter:
+    drop-shadow(0 0 3px rgba(77, 141, 255, 0.65))
+    drop-shadow(0 0 4px rgba(214, 183, 118, 0.45));
+}
+
+/* Move all four segments around the button */
+@keyframes cta-border-trace {
+  0% {
+    background-position:
+      -45% 0,
+      100% -45%,
+      145% 100%,
+      0 145%;
   }
 
-  .cta-obs--navy-gold:hover:not(:disabled) {
+  100% {
+    background-position:
+      145% 0,
+      100% 145%,
+      -45% 100%,
+      0 -45%;
+  }
+}
+
+.cta-linkedin-label {
+  position: relative;
+}
+
+.cta-linkedin-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: #4d8dff;
+  box-shadow: 0 0 7px rgba(77, 141, 255, 0.65);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-mail-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.cta-mail-flap {
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  width: 10px;
+  height: 7px;
+  background: #d6b776;
+  border: 1px solid #182033;
+  clip-path: polygon(0 0, 100% 0, 50% 76%);
+  transform-origin: top center;
+}
+
+@keyframes cta-download-tap {
+  0% { transform: translateY(0); }
+  36% { transform: translateY(4px); }
+  68% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes cta-envelope-flap {
+  0%, 100% { transform: rotateX(0deg); }
+  38%, 66% { transform: rotateX(155deg); }
+}
+
+
+
+
+
+@keyframes cta-github-contact-turn {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  42% { transform: translate3d(1px, -1px, 0) rotate(12deg); }
+}
+
+@keyframes cta-linkedin-pop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  42% { transform: translateY(-3px) scale(1.16); }
+}
+
+@keyframes cta-linkedin-glow {
+  0% { box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.1), inset 0 -2px 0 rgba(3, 6, 14, 0.35), 0 4px 0 #10182a, 0 9px 17px -7px rgba(3, 6, 14, 0.8); }
+  35% { box-shadow: 0 0 0 1px rgba(77, 141, 255, 0.45), 0 0 18px -3px rgba(77, 141, 255, 0.55), 0 4px 0 #10182a; }
+  100% { box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.1), inset 0 -2px 0 rgba(3, 6, 14, 0.35), 0 4px 0 #10182a, 0 9px 17px -7px rgba(3, 6, 14, 0.8); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-obs--explore:hover:not(:disabled) {
+    --lift: -4px;
+    --cta-scale: 1.01;
     border-color: #f0dca8;
     box-shadow:
-      inset 0 1px 0 rgba(240, 220, 168, 0.16),
-      0 12px 24px -10px rgba(214, 183, 118, 0.26);
+      inset 0 1px 0 rgba(255, 248, 224, 0.85),
+      inset 0 -2px 0 rgba(185, 147, 85, 0.3),
+      0 6px 0 #987941,
+      0 16px 25px -9px rgba(214, 183, 118, 0.5);
   }
 
-  .cta-obs--magnetic:hover:not(:disabled) {
-    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 3px), 0) scale(1.01);
+  .cta-obs--explore:hover:not(:disabled) .cta-icon-forward {
+    transform: translateX(4px);
   }
 
-  .cta-obs--sweep:hover:not(:disabled) {
-    transform: translate3d(0, -1.5px, 0);
+  .cta-obs--resume:hover:not(:disabled) {
+    --lift: -1px;
+    border-color: #f0dca8;
+    box-shadow:
+      inset 0 1px 0 rgba(240, 220, 168, 0.2),
+      inset 0 -2px 0 rgba(3, 6, 14, 0.28),
+      0 5px 0 #0d1425,
+      0 12px 20px -9px rgba(214, 183, 118, 0.28);
   }
 
-  .cta-obs--sweep:hover:not(:disabled)::before {
-    transform: translateX(125%) skewX(-18deg);
+  .cta-obs--resume:hover:not(:disabled)::before,
+  .cta-obs--email:hover:not(:disabled)::before {
+    transform: translateX(130%) skewX(-18deg);
     opacity: 1;
     transition:
-      transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 220ms ease;
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
   }
 
-  /* Option A: Electric-blue border smoothly transitions to champagne gold + soft golden outer glow */
-  .cta-obs--glow:hover:not(:disabled) {
-    border-color: #d6b776;
-    transform: translate3d(0, -1.5px, 0);
+  .cta-obs--resume:hover:not(:disabled) .cta-icon-download {
+    animation: cta-download-tap 560ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    color: #f0dca8;
+  }
+
+  .cta-obs--trace:hover:not(:disabled) {
+  --lift: -1px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(244, 241, 234, 0.14),
+    inset 0 -2px 0 rgba(3, 6, 14, 0.35),
+    0 0 30px 4px rgba(77, 141, 255, 0.38),
+    0 0 52px 8px rgba(214, 183, 118, 0.20),
+    0 4px 0 #10182a,
+    0 0 16px -4px rgba(77, 141, 255, 0.62),
+    0 0 28px -10px rgba(214, 183, 118, 0.35),
+    0 10px 18px -9px rgba(3, 6, 14, 0.8);
+}
+
+
+  .cta-obs--trace:hover:not(:disabled)::before {
+    opacity: 0.55;
+    animation: cta-border-trace 3000ms linear infinite;
+  }
+
+  .cta-obs--trace:hover:not(:disabled)::after {
+    opacity: 1;
+    animation: cta-border-trace 3000ms linear infinite;
+  }
+
+
+  .cta-obs--trace:hover:not(:disabled) .cta-icon-github-trace {
+    transform: translate3d(3px, -1px, 0) rotate(8deg);
+  }
+
+  .cta-obs--email:hover:not(:disabled) {
+    --lift: -2px;
+    --cta-scale: 1.005;
+    background-image: linear-gradient(135deg, #d6b776 0%, #e0c98e 52%, #f0dca8 100%);
     box-shadow:
-      inset 0 1px 0 rgba(240, 220, 168, 0.22),
-      0 0 0 1px rgba(214, 183, 118, 0.2),
-      0 0 18px -2px rgba(214, 183, 118, 0.3),
-      0 12px 24px -12px rgba(3, 6, 14, 0.8);
+      inset 0 1px 0 rgba(255, 248, 224, 0.82),
+      inset 0 -2px 0 rgba(185, 147, 85, 0.32),
+      0 5px 0 #987941,
+      0 13px 20px -9px rgba(214, 183, 118, 0.42);
   }
 
-  .cta-obs:hover:not(:disabled) .cta-icon-forward {
-    transform: translateX(3.5px);
+  .cta-obs--email:hover:not(:disabled) .cta-mail-flap {
+    animation: cta-envelope-flap 620ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
   }
 
-  .cta-obs:hover:not(:disabled) .cta-icon-forward-diag {
-    transform: translate3d(3px, -2.5px, 0);
-    color: #f0dca8;
+  .cta-obs--contact-github:hover:not(:disabled) {
+    --lift: -1px;
   }
 
-  .cta-obs:hover:not(:disabled) .cta-icon-download {
-    transform: translateY(2px);
-    color: #f0dca8;
+  .cta-obs--contact-github:hover:not(:disabled) .cta-icon-github-contact {
+    animation: cta-github-contact-turn 560ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
   }
 
-  .cta-obs:hover:not(:disabled) .cta-icon-mail {
-    transform: translate3d(0, -1.5px, 0) scale(1.06);
+  .cta-obs--linkedin:hover:not(:disabled) .cta-linkedin-label::after {
+    transform: scaleX(1);
+  }
+
+  .cta-obs--linkedin:hover:not(:disabled) {
+    animation: cta-linkedin-glow 760ms ease-out 1 both;
+  }
+
+  .cta-obs--linkedin:hover:not(:disabled) .cta-icon-linkedin {
+    animation: cta-linkedin-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
   }
 }
 
-/* Unified brief press feedback for all six buttons (desktop & touch) */
 .cta-obs:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.97);
-  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+  --lift: 0px;
+  --press: 3px;
+  --cta-scale: 0.97;
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out;
 }
-.cta-obs--magnetic:active:not(:disabled) {
-  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.97);
-  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+
+.cta-obs--gold:active:not(:disabled) {
+  box-shadow: inset 0 2px 3px rgba(75, 55, 24, 0.24), 0 1px 0 #987941;
 }
+
+.cta-obs--navy-gold:active:not(:disabled) {
+  box-shadow: inset 0 2px 3px rgba(3, 6, 14, 0.5), 0 1px 0 #0d1425;
+}
+
+.cta-obs--navy-blue:active:not(:disabled) {
+  box-shadow: inset 0 2px 3px rgba(3, 6, 14, 0.5), 0 1px 0 #10182a;
+}
+
+.cta-obs--contact-github:active:not(:disabled) {
+  --press: 4px;
+  box-shadow:
+    inset 0 4px 8px rgba(3, 6, 14, 0.68),
+    inset 0 -1px 0 rgba(214, 183, 118, 0.16),
+    0 1px 0 #0d1425;
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out;
+}
+
 @media (hover: none), (pointer: coarse) {
-  .cta-obs--magnetic:active:not(:disabled) {
-    transform: scale(0.97);
+  .cta-obs--magnetic {
+    --mag-x: 0px;
+    --mag-y: 0px;
+    --mag-rotate-x: 0deg;
+    --mag-rotate-y: 0deg;
+  }
+
+  .cta-obs:active:not(:disabled) {
+    --press: 2px;
   }
 }
 
-/* Crisp keyboard focus indicator (uses outline so it never collides with box-shadow glows) */
 .cta-obs:focus-visible {
   outline: 2px solid #d6b776;
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
+
 .cta-obs--gold:focus-visible {
   outline-color: #f0dca8;
 }
+
 .cta-obs--navy-gold:focus-visible {
   outline-color: #d6b776;
 }
+
 .cta-obs--navy-blue:focus-visible {
   outline-color: #4d8dff;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-obs,
+  .cta-obs *,
+  .cta-obs::before,
+  .cta-obs::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .cta-obs {
+    transform: none !important;
+  }
+
+  .cta-obs--sweep::before {
+    display: none;
+  }
+}
+
 
 
 /* Decorative Contact Status Dot subtle breathing glow */

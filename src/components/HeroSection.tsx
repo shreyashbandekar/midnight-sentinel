@@ -65,11 +65,12 @@ export const HeroSection = memo(function HeroSection({ onOpenResume }: HeroSecti
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#projects"
+              onPointerEnter={handleMagneticPointerMove}
               onPointerMove={handleMagneticPointerMove}
               onPointerLeave={resetMagneticPointer}
               onPointerCancel={resetMagneticPointer}
               onBlur={resetMagneticPointer}
-              className="cta-obs cta-obs--gold cta-obs--magnetic inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-label text-label-lg whitespace-nowrap"
+              className="cta-obs cta-obs--gold cta-obs--magnetic cta-obs--explore inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-label text-label-lg whitespace-nowrap"
             >
               <span>Explore My Projects</span>
               <ArrowRight className="cta-icon-forward w-4 h-4 shrink-0" aria-hidden="true" />
@@ -78,7 +79,7 @@ export const HeroSection = memo(function HeroSection({ onOpenResume }: HeroSecti
             <button
               type="button"
               onClick={onOpenResume}
-              className="cta-obs cta-obs--navy-gold cta-obs--sweep inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-label text-label-lg cursor-pointer whitespace-nowrap"
+              className="cta-obs cta-obs--navy-gold cta-obs--sweep cta-obs--resume inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-label text-label-lg cursor-pointer whitespace-nowrap"
             >
               <Download className="cta-icon-download w-4 h-4 text-champagne-gold shrink-0" aria-hidden="true" />
               <span>Download Resume</span>
@@ -88,9 +89,9 @@ export const HeroSection = memo(function HeroSection({ onOpenResume }: HeroSecti
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-obs cta-obs--navy-blue cta-obs--glow inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-label text-label-md whitespace-nowrap"
+              className="cta-obs cta-obs--navy-blue cta-obs--trace inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-label text-label-md whitespace-nowrap"
             >
-              <Code2 className="w-4 h-4 text-champagne-gold shrink-0" aria-hidden="true" />
+              <Code2 className="cta-icon-github-trace w-4 h-4 text-champagne-gold shrink-0" aria-hidden="true" />
               <span>View GitHub Profile</span>
               <ArrowUpRight className="cta-icon-forward-diag w-4 h-4 text-muted-blue-grey shrink-0" aria-hidden="true" />
             </a>

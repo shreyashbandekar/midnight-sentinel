@@ -28,6 +28,8 @@ export function handleMagneticPointerMove(event: PointerEvent<HTMLElement>): voi
 
   el.style.setProperty('--mag-x', `${(clampedX * MAX_OFFSET_PX).toFixed(2)}px`);
   el.style.setProperty('--mag-y', `${(clampedY * MAX_OFFSET_PX).toFixed(2)}px`);
+  el.style.setProperty('--mag-rotate-x', `${(-clampedY * 3).toFixed(2)}deg`);
+  el.style.setProperty('--mag-rotate-y', `${(clampedX * 3).toFixed(2)}deg`);
   el.dataset.magneticActive = 'true';
 }
 
@@ -35,5 +37,7 @@ export function resetMagneticPointer(event: { currentTarget: HTMLElement }): voi
   const el = event.currentTarget;
   el.style.setProperty('--mag-x', '0px');
   el.style.setProperty('--mag-y', '0px');
+  el.style.setProperty('--mag-rotate-x', '0deg');
+  el.style.setProperty('--mag-rotate-y', '0deg');
   delete el.dataset.magneticActive;
 }

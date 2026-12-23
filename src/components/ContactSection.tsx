@@ -50,22 +50,26 @@ export const ContactSection = memo(function ContactSection() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="cta-obs cta-obs--gold cta-obs--sweep inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-label text-label-lg whitespace-nowrap"
+                className="cta-obs cta-obs--gold cta-obs--sweep cta-obs--email inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-label text-label-lg whitespace-nowrap"
               >
-                <Mail className="cta-icon-mail w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="cta-mail-icon-wrap" aria-hidden="true">
+                  <Mail className="cta-icon-mail w-4 h-4 shrink-0" />
+                  <span className="cta-mail-flap" />
+                </span>
                 <span>Email Me</span>
               </a>
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onPointerEnter={handleMagneticPointerMove}
                 onPointerMove={handleMagneticPointerMove}
                 onPointerLeave={resetMagneticPointer}
                 onPointerCancel={resetMagneticPointer}
                 onBlur={resetMagneticPointer}
-                className="cta-obs cta-obs--navy-gold cta-obs--magnetic inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-label text-label-lg whitespace-nowrap"
+                className="cta-obs cta-obs--navy-gold cta-obs--magnetic cta-obs--contact-github inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-label text-label-lg whitespace-nowrap"
               >
-                <Code2 className="w-4 h-4 text-champagne-gold shrink-0" aria-hidden="true" />
+                <Code2 className="cta-icon-github-contact w-4 h-4 text-champagne-gold shrink-0" aria-hidden="true" />
                 <span>GitHub</span>
                 <ArrowUpRight className="cta-icon-forward-diag w-4 h-4 text-muted-blue-grey shrink-0" aria-hidden="true" />
               </a>
@@ -73,10 +77,10 @@ export const ContactSection = memo(function ContactSection() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cta-obs cta-obs--navy-blue cta-obs--glow inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-label text-label-lg whitespace-nowrap"
+                className="cta-obs cta-obs--navy-blue cta-obs--linkedin inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-label text-label-lg whitespace-nowrap"
               >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="cta-icon-forward-diag w-4 h-4 text-muted-blue-grey shrink-0" aria-hidden="true" />
+                <span className="cta-linkedin-label">LinkedIn</span>
+                <ArrowUpRight className="cta-icon-linkedin w-4 h-4 text-muted-blue-grey shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
