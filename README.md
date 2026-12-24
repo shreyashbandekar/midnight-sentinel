@@ -1,40 +1,89 @@
 # Midnight Sentinel
 
-**A cybersecurity portfolio for Shreyash Bandekar, focused on defensive security and security operations.**
+### Defensive Cybersecurity | Blue Team Operations | SOC Analysis
 
-The site brings together selected projects, technical skills, education, experience, certifications, and contact links in a responsive, dark-themed portfolio.
+A personal portfolio by Shreyash Bandekar showcasing cybersecurity projects, technical skills, hands-on learning, and a journey towards a career in Security Operations.
+
+- **Live portfolio:** [Visit Midnight Sentinel](https://midnight-sentinel.shreyash-bandekar2015.workers.dev)
+- **GitHub repository:** [shreyashbandekar/midnight-sentinel](https://github.com/shreyashbandekar/midnight-sentinel)
 
 ## Contents
 
-- [Midnight Sentinel](#midnight-sentinel)
-  - [Contents](#contents)
-  - [Project overview](#project-overview)
-  - [Key features](#key-features)
-  - [Technology stack](#technology-stack)
-  - [Project structure](#project-structure)
-  - [Prerequisites](#prerequisites)
-  - [Local setup](#local-setup)
-  - [Development commands](#development-commands)
-  - [Production build](#production-build)
-  - [Deploy to Cloudflare Pages](#deploy-to-cloudflare-pages)
-  - [Environment variables](#environment-variables)
-  - [Author](#author)
-  - [Before publishing](#before-publishing)
+- [Project overview](#project-overview)
+- [Portfolio highlights](#portfolio-highlights)
+- [Featured cybersecurity projects](#featured-cybersecurity-projects)
+- [Technology stack](#technology-stack)
+- [Local installation and setup](#local-installation-and-setup)
+- [Development commands](#development-commands)
+- [Production build](#production-build)
+- [Production deployment](#production-deployment)
+- [Project structure](#project-structure)
+- [Author and contact](#author-and-contact)
 
 ## Project overview
 
-Midnight Sentinel is a client-side React portfolio for a Computer Science and Engineering graduate focused on defensive security and SOC operations. It presents practical defensive-security work alongside skills, education, internships and job simulations, certifications, and ways to get in touch.
+Midnight Sentinel is the personal cybersecurity portfolio of **Shreyash Bandekar**, a Computer Science and Engineering graduate focused on defensive cybersecurity, Blue Team operations, and SOC analysis.
 
-The application is a Vite-powered single-page site. Portfolio content is maintained in `src/data/portfolio.ts`; the featured projects described there are separate projects, not services or backend integrations provided by this portfolio.
+The site introduces the author and presents a curated view of security skills, projects, experience and job simulations, certifications, practical learning, and professional contact links. It is a portfolio website—not a SOC platform, SIEM, or threat-detection service.
 
-## Key features
+## Portfolio highlights
 
-- **Portfolio sections:** Home, About, Skills, Featured Projects, Experience, Certifications, and Contact.
-- **Project browsing:** Filter project cards by status and open a project detail view.
-- **Resume preview and download:** Preview, print, or generate a PDF resume in the browser from the portfolio data.
-- **Contact actions:** Email and profile links, with copy-to-clipboard controls for contact details.
-- **Navigation and page feedback:** Section-aware navigation, a scroll progress indicator, and a starfield backdrop.
-- **Responsive presentation:** Layouts adapt across screen sizes, with keyboard focus styling and reduced-motion handling in the interface.
+- **Professional profile:** Introduction, current focus, education, and background.
+- **Technical skills:** Defensive security, security operations, SIEM and monitoring, tools, frameworks, and programming technologies.
+- **Featured projects:** Filterable project cards with status labels and detail views.
+- **Experience and simulations:** Internship experience and virtual job simulations.
+- **Certifications and practical learning:** Completed training, current preparation, and hands-on learning entries.
+- **Resume:** In-page preview, print action, and client-side PDF generation based on portfolio data.
+- **Contact:** Email, GitHub, and LinkedIn links, plus copy controls for contact details.
+- **Responsive interface:** Section navigation, scroll progress, keyboard focus styling, and reduced-motion support.
+
+## Featured cybersecurity projects
+
+These are projects listed in the portfolio data; they are separate from the Midnight Sentinel website. Status labels below reflect the current entries in `src/data/portfolio.ts`.
+
+### SOC Analyst Assistant — Work in Progress
+
+An AI-assisted SOC project described as covering alert ingestion, IOC extraction and enrichment, MITRE ATT&CK mapping, alert correlation, Sigma rule drafting, case management, and reporting.
+
+- **Stack listed:** React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Docker
+- **Repository:** [soc-analyst-assistant](https://github.com/shreyashbandekar/soc-analyst-assistant)
+
+### SentinelTrace — Completed
+
+A Windows endpoint auditing utility for collecting baselines, comparing snapshots, identifying configuration changes, checking SHA-256 integrity, and producing JSON and human-readable reports.
+
+- **Stack listed:** Python, Windows Security, Endpoint Auditing
+- **Tests listed:** 50 passing
+- **Repository:** [sentineltrace](https://github.com/shreyashbandekar/sentineltrace)
+
+### Net-Scout — Completed
+
+A Python network reconnaissance utility for host discovery and concurrent TCP scanning across IPv4 and IPv6, with configurable settings, input validation, and JSON reporting.
+
+- **Stack listed:** Python, TCP/IP, Networking, Pytest
+- **Tests listed:** 27 passing
+- **Repository:** [Net-scout](https://github.com/shreyashbandekar/Net-scout)
+
+### Python Firewall — Completed
+
+A Windows Defender Firewall management utility with IP validation, rule management, firewall status checks, and CSV event logging.
+
+- **Stack listed:** Python, Windows Defender Firewall, Administration
+- **Repository:** [python-firewall](https://github.com/shreyashbandekar/python-firewall)
+
+### PhishLens — Built
+
+A Python project for phishing URL and email analysis, with a structured finding model to support review of suspicious messages.
+
+- **Stack listed:** Python, Phishing Analysis
+- **Repository:** No public repository URL is configured in the portfolio data.
+
+### Wi-Fi Profile Auditor — Completed
+
+A Windows utility for listing saved Wi-Fi profiles and reviewing authentication and cipher settings, with explicit confirmation before displaying stored credentials.
+
+- **Stack listed:** Python, Windows, Network Security
+- **Repository:** [Wi-Fi-Profile-Auditor](https://github.com/shreyashbandekar/Wi-Fi-Profile-Auditor)
 
 ## Technology stack
 
@@ -44,122 +93,105 @@ The application is a Vite-powered single-page site. Portfolio content is maintai
 | Build and development server | Vite 8, `@vitejs/plugin-react` |
 | Styling | Tailwind CSS 4, `@tailwindcss/vite`, custom CSS |
 | Icons | Lucide React |
-| Resume PDF | Browser-side PDF generation using built-in code; no PDF package dependency |
+| Resume PDF | Generated in the browser from portfolio data; no PDF package dependency |
 
-## Project structure
+These are the technologies declared in `package.json` and used by the application.
 
-```text
-.
-├── design/                         # Design prompt and HTML visual reference
-├── src/
-│   ├── components/                 # Page sections, navigation, modals, and visual elements
-│   ├── data/
-│   │   └── portfolio.ts            # Profile, skills, projects, education, and experience data
-│   ├── utils/
-│   │   ├── generateResumePdf.ts    # Client-side resume PDF generation
-│   │   └── magneticCta.ts          # Pointer interaction helper for CTA buttons
-│   ├── App.tsx                     # Application composition and modal/navigation state
-│   ├── index.css                   # Global theme, layout utilities, and interaction styles
-│   └── main.tsx                    # React application entry point
-├── .gitignore
-├── index.html                      # Vite HTML entry point and page metadata
-├── package.json                    # Dependencies and npm scripts
-├── tsconfig.json                   # TypeScript compiler options
-└── vite.config.ts                  # Vite, React, Tailwind, and development-server configuration
-```
+## Local installation and setup
 
-## Prerequisites
+### Prerequisites
 
-- **Node.js 20.19 or newer, or 22.12 or newer.** These satisfy the Node.js version requirements for the Vite 8 toolchain.
-- **npm**, installed with Node.js.
-- Git, if you are cloning the repository.
+- Node.js 20.19 or newer, or 22.12 or newer, for the Vite 8 toolchain.
+- npm, included with Node.js.
+- Git to clone the repository.
 
-## Local setup
+### Install and run
 
-From PowerShell, clone the repository and install its dependencies:
+From PowerShell:
 
 ```powershell
 git clone https://github.com/shreyashbandekar/midnight-sentinel.git
 Set-Location midnight-sentinel
 npm install
-```
-
-Start the development server:
-
-```powershell
 npm run dev
 ```
 
-Open the URL printed by Vite. The current script uses port `3000`, so the local address is normally <http://localhost:3000/>.
-
-> **Network note:** The development script binds to `0.0.0.0`, making the server reachable from other devices on the network. Use it on a trusted network, or change the host setting if you only want local access.
+Open <http://localhost:3000/>. The development script binds to `0.0.0.0`, so the server can also be reachable from other devices on the local network.
 
 ## Development commands
 
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the Vite development server on port 3000. |
-| `npm run lint` | Run the TypeScript compiler without emitting files (`tsc --noEmit`). This is a type check, not an ESLint run. |
-| `npm run build` | Create the production site in `dist/`. |
+| `npm run lint` | Run `tsc --noEmit` for TypeScript type checking; this script does not run ESLint. |
+| `npm run build` | Build the production assets into `dist/`. |
 | `npm run preview` | Preview the production build locally. |
-| `npm run clean` | Remove the generated `dist/` directory and a root-level `server.js`, if present. |
+| `npm run clean` | Remove `dist/` and a root-level `server.js`, if present. |
 
-To disable Vite HMR and file watching for a development-server process, the Vite configuration also reads the optional shell environment variable `DISABLE_HMR`:
-
-```powershell
-$env:DISABLE_HMR = "true"
-npm run dev
-Remove-Item Env:DISABLE_HMR
-```
+For local development only, set `DISABLE_HMR=true` in the shell to disable Vite hot module replacement and file watching. It is not required to build or run the portfolio.
 
 ## Production build
 
-Build and preview the static site locally:
+Run the type check and create a production build:
 
 ```powershell
 npm run lint
 npm run build
+```
+
+Vite writes the static assets to `dist/`. To test that build locally, run:
+
+```powershell
 npm run preview
 ```
 
-Vite writes the production output to `dist/`. The preview server prints the local URL to open. The repository does not include a separate application server or API service for this portfolio.
+## Production deployment
 
-## Deploy to Cloudflare Pages
+Midnight Sentinel is deployed using Cloudflare Workers with static assets. Vite builds the React application into `dist/`; Wrangler reads the Worker and asset settings in `wrangler.jsonc`. The GitHub repository is connected to Cloudflare Workers Builds, which handles the Git-based build and deployment workflow. Its dashboard-managed settings are not stored in this repository.
 
-The project can be deployed as a static Vite site using Cloudflare Pages:
+The checked-in configuration and package scripts provide these deployment details:
 
-1. Push the repository to a Git provider supported by Cloudflare Pages.
-2. In the Cloudflare dashboard, create a Pages project and connect the repository.
-3. Configure the build:
+| Setting | Repository configuration |
+| --- | --- |
+| Worker name | `midnight-sentinel` |
+| Static assets directory | `./dist` |
+| SPA fallback | `single-page-application` |
+| Build command | `npm run build` (declared in `package.json`) |
+| Repository default branch | `main` (`origin/HEAD` points to `origin/main`) |
 
-   | Setting | Value |
-   | --- | --- |
-   | Root directory | `/` |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Production branch | `main` |
+The deployment command and selected production branch are not recorded in the checked-in files; only the repository's default branch (`main`) is locally verifiable. `package.json` does not define a deploy script or declare Wrangler as a project dependency, so no deployment command is documented here.
 
-4. Select the production branch and save the configuration.
-5. After the build completes, review the generated Pages URL and verify the site, links, resume actions, and responsive layouts.
+## Project structure
 
-Cloudflare Pages deployment has not yet been configured. After deployment, add the public website URL here.
+```text
+.
+├── design/
+│   ├── prompt.txt
+│   └── Shreyash_Bandekar___Desktop_Portfolio.html
+├── src/
+│   ├── components/                 # Portfolio sections, navigation, and modals
+│   ├── data/
+│   │   └── portfolio.ts            # Profile, skills, projects, and experience data
+│   ├── utils/
+│   │   ├── generateResumePdf.ts    # Client-side resume PDF generation
+│   │   └── magneticCta.ts          # CTA pointer interaction helper
+│   ├── App.tsx                     # Application composition and state
+│   ├── index.css                   # Global styling and interaction states
+│   └── main.tsx                    # React entry point
+├── .gitignore
+├── index.html                      # Vite HTML entry point
+├── package.json                    # Dependencies and npm scripts
+├── tsconfig.json                   # TypeScript compiler options
+├── vite.config.ts                  # Vite plugins and build/development configuration
+└── wrangler.jsonc                  # Cloudflare Worker and static asset configuration
+```
 
-## Environment variables
+## Author and contact
 
-The portfolio does not require any environment variables to build or run.
-
-`DISABLE_HMR` is an optional development setting. Set it to `true` to disable Vite hot module replacement and file watching during local development. It is not required for production deployment.
-
-## Author
-
-**Shreyash Bandekar** — aspiring SOC Analyst focused on Blue-Team Cybersecurity.
+**Shreyash Bandekar** — Defensive Cybersecurity · Blue Team Operations · SOC Analysis
 
 - Email: [shreyash.bandekar2015@gmail.com](mailto:shreyash.bandekar2015@gmail.com)
 - GitHub: [github.com/shreyashbandekar](https://github.com/shreyashbandekar)
 - LinkedIn: [linkedin.com/in/shreyash-bandekar](https://www.linkedin.com/in/shreyash-bandekar)
 
-## Before publishing
-
-- Verify that the repository contains no unused template files, development-only configuration, or exposed secrets.
-- Test the production build and verify all contact, project, and resume links in the target hosting environment.
-- Confirm that contact information and portfolio claims are current and intended for public display.
+_Investigate the signal. Protect what matters._
