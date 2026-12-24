@@ -227,17 +227,7 @@ export const ProjectsSection = memo(function ProjectsSection({ onSelectProject }
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
                 onTouchCancel={handleTouchEnd}
-                onClick={() => onSelectProject(project)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelectProject(project);
-                  }
-                }}
-                aria-label={`View details for ${project.title}`}
-                className={`project-card h-full rounded-lg border ${styles.cardBorder} p-card-pad flex flex-col justify-between gap-5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold`}
+                className={`project-card h-full rounded-lg border ${styles.cardBorder} p-card-pad flex flex-col justify-between gap-5`}
               >
                 <div
                   className="absolute inset-0 overflow-hidden rounded-[inherit] pointer-events-none"
@@ -292,14 +282,15 @@ export const ProjectsSection = memo(function ProjectsSection({ onSelectProject }
 
                 <footer className="relative z-10 pt-4 border-t border-muted-blue-grey/20 flex flex-col gap-3">
                   <p className="font-label text-label-sm text-muted-blue-grey">{project.stack}</p>
-                  <div className="flex items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
                     {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 font-label text-label-sm text-pale-gold hover:text-warm-highlight transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded"
+                        className="inline-flex min-h-[24px] items-center gap-1.5 font-label text-label-sm text-pale-gold hover:text-warm-highlight transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded"
                       >
                         <Code2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>View on GitHub</span>
